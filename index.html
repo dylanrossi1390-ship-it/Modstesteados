@@ -1,13 +1,15 @@
 ```html
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark only" />
+  <meta name="theme-color" content="#060a13" />
   <title>DQ GAMEPLAYS | Play · Discover · Level Up</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,9 +25,9 @@
           },
           colors: {
             dq: {
-              bg: '#060a12',
-              surface: '#0d1422',
-              card: '#101827',
+              bg: '#060a13',
+              surface: '#0c1424',
+              card: '#0f172a',
               border: '#1e293b',
               cyan: '#22d3ee',
               indigo: '#6366f1',
@@ -37,57 +39,60 @@
     }
   </script>
   <style>
-    body {
-      background-color: #060a12;
-      color: #f8fafc;
+    :root {
+      color-scheme: dark only;
+    }
+
+    html, body {
+      background-color: #060a13 !important;
+      color: #f8fafc !important;
+      color-scheme: dark only;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Sutil brillo ambiental de fondo */
+    /* Resplandor ambiental sutil en tonos azul marino profundo y cian */
     .ambient-glow {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.05) 0%, transparent 50%);
+      background-color: #060a13;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 75%, rgba(14, 165, 233, 0.05) 0%, transparent 55%);
     }
 
-    /* Degradado icónico del título principal */
+    /* Degradado icónico para "Descubre todo." */
     .text-gradient-dq {
-      background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 40%, #818cf8 75%, #c084fc 100%);
+      background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 38%, #818cf8 74%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    /* Botón principal con degradado cian -> índigo */
+    /* Botón principal con degradado índigo/violeta */
     .btn-gradient-dq {
-      background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%);
-      box-shadow: 0 8px 25px -5px rgba(56, 189, 248, 0.35);
-      transition: all 0.25s ease;
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.45);
+      transition: all 0.2s ease;
     }
     .btn-gradient-dq:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px -5px rgba(99, 102, 241, 0.5);
-      filter: brightness(1.06);
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.55);
     }
 
-    /* Scrollbar personalizada */
+    /* Scrollbar discreta */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #060a12;
+      background: #060a13;
     }
     ::-webkit-scrollbar-thumb {
       background: #1e293b;
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
 
-    /* Ocultar scrollbar horizontal en pills móviles */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -99,11 +104,11 @@
 </head>
 <body class="ambient-glow min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-  <!-- ==================== NAVBAR STICKY ==================== -->
-  <header class="sticky top-0 z-40 w-full bg-[#060a12]/85 backdrop-blur-xl border-b border-slate-800/80">
+  <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#060a13]/90 backdrop-blur-xl border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Logo DQ GAMEPLAYS -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+      <!-- Logo cuadrado 'D' + DQ GAMEPLAYS + PLAY · DISCOVER · LEVEL UP -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 p-[2px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
           <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
             <span class="font-black text-xl sm:text-2xl bg-gradient-to-br from-sky-500 to-indigo-600 bg-clip-text text-transparent tracking-tighter">D</span>
@@ -114,47 +119,42 @@
             <span class="font-black text-white text-base sm:text-lg tracking-tight">DQ</span>
             <span class="font-black text-cyan-400 text-base sm:text-lg tracking-tight">GAMEPLAYS</span>
           </div>
-          <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] text-slate-400 uppercase mt-1">
+          <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] text-slate-400 uppercase mt-1">
             PLAY · DISCOVER · LEVEL UP
           </span>
         </div>
       </a>
 
-      <!-- Navegación Desktop -->
+      <!-- Navegación en escritorio -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#inicio" class="hover:text-cyan-400 transition-colors">Inicio</a>
         <a href="#categorias" class="hover:text-cyan-400 transition-colors">Categorías</a>
         <a href="#catalogo" class="hover:text-cyan-400 transition-colors">Catálogo</a>
-        <button onclick="openAddGameModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-cyan-400 text-xs font-semibold transition-all">
+        <button onclick="openAddGameModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0c1424] hover:bg-slate-800 border border-slate-700/80 text-cyan-400 text-xs font-semibold transition-all">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          Publicar juego
+          Agregar juego
         </button>
       </nav>
 
-      <!-- Botón Menú Móvil / Drawer -->
-      <div class="flex items-center gap-2">
-        <button onclick="openAddGameModal()" class="md:hidden p-2.5 rounded-xl bg-[#0d1422] border border-slate-800 text-cyan-400 hover:bg-slate-800 transition-colors" title="Agregar juego">
-          <i data-lucide="plus" class="w-5 h-5"></i>
-        </button>
-        <button id="menuToggleBtn" onclick="toggleDrawer()" aria-label="Abrir menú" class="p-2.5 sm:p-3 rounded-xl bg-[#0d1422] hover:bg-slate-800/90 border border-slate-800 text-cyan-400 transition-all active:scale-95">
-          <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-        </button>
-      </div>
+      <!-- Botón menú hamburguesa -->
+      <button id="menuToggleBtn" onclick="toggleDrawer()" aria-label="Abrir menú de navegación" class="p-2.5 sm:p-3 rounded-xl bg-[#0c1424] hover:bg-slate-800/90 border border-slate-800 text-cyan-400 transition-all active:scale-95">
+        <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+      </button>
     </div>
   </header>
 
-  <!-- ==================== DRAWER LATERAL (MENÚ) ==================== -->
-  <div id="navDrawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
-  <aside id="navDrawer" class="fixed top-0 right-0 z-50 h-full w-72 sm:w-80 bg-[#0b111e] border-l border-slate-800 p-6 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+  <!-- ==================== DRAWER LATERAL DE NAVEGACIÓN ==================== -->
+  <div id="navDrawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="navDrawer" class="fixed top-0 right-0 z-50 h-full w-72 sm:w-80 bg-[#0b1220] border-l border-slate-800 p-6 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
     <div>
-      <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+      <div class="flex items-center justify-between pb-5 border-b border-slate-800">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
             <span class="font-black text-lg text-sky-600">D</span>
           </div>
-          <span class="font-extrabold text-white tracking-tight">DQ <span class="text-cyan-400">MENÚ</span></span>
+          <span class="font-extrabold text-white tracking-tight">DQ <span class="text-cyan-400">GAMEPLAYS</span></span>
         </div>
-        <button onclick="toggleDrawer()" class="p-2 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800">
+        <button onclick="toggleDrawer()" aria-label="Cerrar menú" class="p-2 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -166,43 +166,43 @@
         </a>
         <a href="#categorias" onclick="toggleDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium transition-all">
           <i data-lucide="layout-grid" class="w-5 h-5 text-cyan-400"></i>
-          Explorar categorías
+          Explorar por categoría
         </a>
         <a href="#catalogo" onclick="toggleDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium transition-all">
           <i data-lucide="gamepad-2" class="w-5 h-5 text-cyan-400"></i>
-          Catálogo de juegos
+          Encuentra tu próximo juego
         </a>
-        <button onclick="toggleDrawer(); openAddGameModal();" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 hover:bg-cyan-500/20 font-semibold transition-all mt-4">
+        <button onclick="toggleDrawer(); openAddGameModal();" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 hover:bg-cyan-500/20 font-semibold transition-all mt-4">
           <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400"></i>
-          Agregar nuevo juego
+          Agregar juego al catálogo
         </button>
       </div>
     </div>
 
-    <div class="pt-6 border-t border-slate-800/80">
-      <div class="p-4 rounded-2xl bg-[#101827] border border-slate-800">
-        <p class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Comunidad DQ</p>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Personaliza tu catálogo gamer y comparte versiones, mods y guías.</p>
+    <div class="pt-5 border-t border-slate-800/80">
+      <div class="p-4 rounded-2xl bg-[#0f172a] border border-slate-800">
+        <p class="text-xs font-bold text-cyan-400 uppercase tracking-wider">PLAY · DISCOVER · LEVEL UP</p>
+        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Versiones, mods, guías y novedades organizadas en un solo lugar.</p>
       </div>
     </div>
   </aside>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
   <main id="inicio">
 
-    <!-- ==================== HERO SECTION ==================== -->
+    <!-- ==================== 2. HERO SECTION ==================== -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-12 sm:pb-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        <!-- Columna Izquierda: Textos y CTAs -->
+
+        <!-- Columna Izquierda -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Badge superior -->
+          <!-- Badge con punto cian -->
           <div class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold tracking-[0.14em] text-cyan-400 uppercase">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
             TU PRÓXIMA AVENTURA EMPIEZA AQUÍ
           </div>
 
-          <!-- Titular de dos tonos -->
+          <!-- Titular principal -->
           <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-black tracking-tight leading-[1.05]">
             <span class="block text-white">Juega más.</span>
             <span class="block text-gradient-dq mt-1">Descubre todo.</span>
@@ -219,13 +219,13 @@
               <span>Explorar catálogo</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            <a href="#categorias" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-[#111927] hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition-all">
+            <a href="#categorias" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-[#0c1424] hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition-all">
               Ver categorías
             </a>
           </div>
 
-          <!-- Fila de estadísticas rápidas -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/70 max-w-lg">
+          <!-- Franja de estadísticas de 3 columnas -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-slate-800/70 max-w-lg">
             <div class="pr-3 border-r border-slate-800/80">
               <div id="heroStatsCount" class="text-white font-extrabold text-base sm:text-lg">70</div>
               <div class="text-slate-500 text-xs mt-0.5">publicaciones</div>
@@ -241,84 +241,76 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: Showcase Destacado (Estilo captura) -->
+        <!-- Columna Derecha: Tarjeta Destacada -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-[360px] sm:max-w-[400px]">
-            <!-- Pill flotante superior derecha: NUEVAS AVENTURAS -->
-            <div class="absolute -top-3 -right-2 sm:-right-4 z-20 px-4 py-2 rounded-2xl bg-[#0d1525]/95 backdrop-blur-md border border-slate-700/80 shadow-xl flex items-center gap-1.5">
-              <span class="text-cyan-400 text-xs">✦</span>
+            <!-- Pill flotante superior derecha: + NUEVAS AVENTURAS -->
+            <div class="absolute -top-3 -right-2 sm:-right-4 z-20 px-4 py-2 rounded-2xl bg-[#0c1424]/95 backdrop-blur-md border border-slate-700/80 shadow-xl flex items-center gap-1.5">
+              <span class="text-cyan-400 text-xs font-black">+</span>
               <span class="text-[11px] font-extrabold tracking-wider text-cyan-300 uppercase">NUEVAS AVENTURAS</span>
             </div>
 
-            <!-- Tarjeta principal destacada -->
-            <div onclick="openFeaturedGame()" class="cursor-pointer group relative rounded-[26px] overflow-hidden border border-slate-700/70 bg-gradient-to-b from-sky-900/40 via-[#0f172a] to-[#080d17] shadow-2xl shadow-cyan-950/40 aspect-[4/4.2] flex flex-col justify-between p-5 transition-transform duration-300 hover:scale-[1.015]">
-              
-              <!-- Arte ilustrado estilo Minecraft / Gaming Voxel SVG -->
-              <svg class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tarjeta principal -->
+            <div onclick="openFeaturedGame()" class="cursor-pointer group relative rounded-[26px] overflow-hidden border border-slate-700/70 bg-gradient-to-b from-sky-900/40 via-[#0f172a] to-[#060a13] shadow-2xl shadow-cyan-950/40 aspect-[4/4.2] flex flex-col justify-between p-5 transition-transform duration-300 hover:scale-[1.015]">
+
+              <!-- Ilustración estilizada del mundo y personaje de Minecraft -->
+              <svg class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="skyGrad" x1="0" y1="0" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="heroSkyGrad" x1="0" y1="0" x2="400" y2="420" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#0284c7"/>
-                    <stop offset="45%" stop-color="#1e3a8a"/>
-                    <stop offset="100%" stop-color="#090d16"/>
+                    <stop offset="48%" stop-color="#1e3a8a"/>
+                    <stop offset="100%" stop-color="#060a13"/>
                   </linearGradient>
-                  <linearGradient id="sunGlow" x1="200" y1="60" x2="200" y2="260" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+                  <linearGradient id="heroSunGlow" x1="210" y1="55" x2="210" y2="250" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.5"/>
                     <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
                   </linearGradient>
+                  <linearGradient id="heroBottomFade" x1="200" y1="205" x2="200" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#060a13" stop-opacity="0"/>
+                    <stop offset="62%" stop-color="#060a13" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#060a13" stop-opacity="0.98"/>
+                  </linearGradient>
                 </defs>
-                <rect width="400" height="420" fill="url(#skyGrad)"/>
-                <circle cx="230" cy="140" r="110" fill="url(#sunGlow)"/>
+                <rect width="400" height="420" fill="url(#heroSkyGrad)"/>
+                <circle cx="230" cy="135" r="110" fill="url(#heroSunGlow)"/>
                 <!-- Nubes estilo voxel -->
-                <rect x="40" y="55" width="75" height="18" rx="4" fill="white" fill-opacity="0.22"/>
-                <rect x="275" y="75" width="85" height="20" rx="4" fill="white" fill-opacity="0.2"/>
-                <!-- Bloque de césped 3D estilo Minecraft a la izquierda -->
-                <g transform="translate(36, 95)">
-                  <rect x="0" y="24" width="118" height="92" rx="6" fill="#78350f"/>
-                  <rect x="0" y="0" width="118" height="32" rx="6" fill="#22c55e"/>
+                <rect x="38" y="54" width="76" height="18" rx="4" fill="white" fill-opacity="0.22"/>
+                <rect x="276" y="74" width="84" height="20" rx="4" fill="white" fill-opacity="0.2"/>
+                <!-- Bloque de césped 3D -->
+                <g transform="translate(36, 98)">
+                  <rect x="0" y="24" width="116" height="90" rx="6" fill="#78350f"/>
+                  <rect x="0" y="0" width="116" height="32" rx="6" fill="#22c55e"/>
                   <rect x="14" y="24" width="18" height="14" fill="#22c55e"/>
                   <rect x="52" y="24" width="24" height="18" fill="#22c55e"/>
-                  <rect x="90" y="24" width="16" height="12" fill="#22c55e"/>
-                  <rect x="22" y="55" width="16" height="16" fill="#92400e"/>
-                  <rect x="74" y="68" width="20" height="16" fill="#451a03"/>
+                  <rect x="88" y="24" width="16" height="12" fill="#22c55e"/>
+                  <rect x="22" y="54" width="16" height="16" fill="#92400e"/>
+                  <rect x="74" y="66" width="20" height="16" fill="#451a03"/>
                 </g>
-                <!-- Montañas voxel de fondo -->
-                <polygon points="0,310 95,215 195,310" fill="#0f172a" fill-opacity="0.8"/>
+                <!-- Montañas -->
+                <polygon points="0,315 95,215 195,315" fill="#0f172a" fill-opacity="0.82"/>
                 <polygon points="145,320 265,195 390,320" fill="#1e293b" fill-opacity="0.85"/>
-                <!-- Personaje gamer estilo voxel estilizado a la derecha -->
+                <!-- Personaje estilo voxel -->
                 <g transform="translate(225, 115)">
-                  <!-- Cabeza -->
                   <rect x="25" y="15" width="84" height="84" rx="10" fill="#fed7aa"/>
-                  <!-- Cabello oscuro -->
                   <path d="M22 25 C22 8, 112 8, 112 25 L112 46 L94 46 L94 34 L42 34 L42 48 L22 48 Z" fill="#0f172a"/>
-                  <!-- Ojos -->
                   <rect x="40" y="54" width="14" height="14" rx="2" fill="#0f172a"/>
                   <rect x="43" y="56" width="5" height="5" fill="#38bdf8"/>
                   <rect x="78" y="54" width="14" height="14" rx="2" fill="#0f172a"/>
                   <rect x="81" y="56" width="5" height="5" fill="#38bdf8"/>
-                  <!-- Sonrisa -->
                   <rect x="56" y="76" width="22" height="6" rx="2" fill="#9a3412"/>
-                  <!-- Chaqueta roja cuadros -->
                   <rect x="16" y="102" width="102" height="115" rx="12" fill="#dc2626"/>
                   <rect x="44" y="102" width="46" height="115" fill="#111827"/>
-                  <!-- Pulgar arriba -->
                   <rect x="-8" y="128" width="34" height="44" rx="8" fill="#fed7aa"/>
                   <rect x="4" y="108" width="14" height="24" rx="5" fill="#fed7aa"/>
                 </g>
-                <!-- Viñeta oscura inferior para legibilidad -->
-                <rect x="0" y="210" width="400" height="210" fill="url(#bottomFade)"/>
-                <defs>
-                  <linearGradient id="bottomFade" x1="200" y1="210" x2="200" y2="420" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#060a12" stop-opacity="0"/>
-                    <stop offset="65%" stop-color="#060a12" stop-opacity="0.88"/>
-                    <stop offset="100%" stop-color="#060a12" stop-opacity="0.98"/>
-                  </linearGradient>
-                </defs>
+                <!-- Degradado inferior -->
+                <rect x="0" y="205" width="400" height="215" fill="url(#heroBottomFade)"/>
               </svg>
 
-              <!-- Badge superior izquierdo: DESTACADO -->
+              <!-- Badge superior izquierdo: DESTACADO + -->
               <div class="relative z-10 flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b1220]/90 backdrop-blur-md border border-slate-700/70 text-[11px] font-bold tracking-wider text-slate-200 uppercase">
-                  DESTACADO <span class="text-cyan-400">✦</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#060a13]/90 backdrop-blur-md border border-slate-700/70 text-[11px] font-bold tracking-wider text-slate-200 uppercase">
+                  DESTACADO <span class="text-cyan-400 font-black">+</span>
                 </span>
               </div>
 
@@ -333,8 +325,8 @@
               </div>
             </div>
 
-            <!-- Tarjeta flotante inferior izquierda: Game zone -->
-            <a href="#catalogo" class="absolute -bottom-5 -left-2 sm:-left-5 z-20 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#0d1525]/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl hover:border-cyan-500/50 transition-all group">
+            <!-- Pill flotante inferior izquierda: Game zone / Encuentra tu próximo juego -->
+            <a href="#catalogo" class="absolute -bottom-5 -left-2 sm:-left-5 z-20 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#0c1424]/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl hover:border-cyan-500/50 transition-all group">
               <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
                 <i data-lucide="command" class="w-5 h-5"></i>
               </div>
@@ -352,7 +344,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECCIÓN DE CATEGORÍAS ==================== -->
+    <!-- ==================== 3. SECCIÓN DE CATEGORÍAS ==================== -->
     <section id="categorias" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-slate-800/50">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
         <div>
@@ -368,9 +360,12 @@
         </p>
       </div>
 
-      <!-- Grid de tarjetas de categorías interactivas -->
+      <!-- Tarjetas de categorías -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        
-        <!-- Categoría 1: Android -->
-        <button onclick="selectCategoryFilter('Android')" class="group text-left p-4 sm:p-5 rounded-2xl bg-[#0d1422] hover:bg-[#131d31] border border-slate-800/90 hover:border-cyan-500/50 transition-all flex items-center gap-4 active:scale-[0.99]">
-          <div class="w-12 h-12 rounded-xl bg-slate-900/90 border bo
+        <button onclick="selectCategoryFilter('Android')" class="group text-left p-4 sm:p-5 rounded-2xl bg-[#0c1424] hover:bg-[#111c33] border border-slate-800/90 hover:border-cyan-500/50 transition-all flex items-center gap-4 active:scale-[0.99]">
+          <div class="w-12 h-12 rounded-xl bg-[#060a13] border border-slate-800 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500/15 group-hover:border-cyan-400/40 transition-colors shrink-0">
+            <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-sm sm:text-base group-hover:text-cyan-300 transition-colors">Juegos para Android</h3>
+            <p class="text-xs text-slat
